@@ -80,6 +80,32 @@ canvas#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .caret::after{content:"";display:inline-block;width:7px;height:1em;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 
+/* path map */
+.maplab{display:block;margin-bottom:12px}
+.map{position:relative;aspect-ratio:680/300;border:1px solid var(--line);border-radius:18px;background:rgba(22,22,23,.7)}
+.map svg{position:absolute;inset:0;width:100%;height:100%;border-radius:18px}
+.map .grid{-webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent);mask-image:radial-gradient(closest-side,#000 35%,transparent)}
+.map path{fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.map .base{stroke:var(--muted);opacity:.45;stroke-dasharray:2 6}
+.map .seg{stroke:var(--accent);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s ease}
+.map .seg.on{stroke-dashoffset:0}
+.pin{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;border:0;background:transparent;display:grid;place-items:center}
+.pin i{width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--muted);transition:all .3s}
+.pin span{position:absolute;white-space:nowrap;font-size:13px;color:var(--muted);transition:color .3s}
+.pin[data-lp="r"] span{left:27px}
+.pin[data-lp="t"] span{bottom:25px;left:50%;transform:translateX(-50%)}
+.pin[data-lp="b"] span{top:25px;left:50%;transform:translateX(-50%)}
+.pin[data-lp="tl"] span{bottom:25px;right:6px}
+.pin:hover i{border-color:var(--text)}
+.pin:hover span{color:var(--text)}
+.pin.done i{background:var(--accent);border-color:var(--accent)}
+.pin[aria-pressed="true"] i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px rgba(41,151,255,.18);transform:scale(1.25)}
+.pin[aria-pressed="true"] span{color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);color:#000;border-color:var(--text)}
+.answer{min-height:176px}
+.answer h3{margin-bottom:6px}
+@media (max-width:520px){.map{aspect-ratio:680/380}}
+
 /* journey */
 .tl{position:relative;display:grid;gap:0;padding-left:34px}
 .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
@@ -288,21 +314,25 @@ html.js body:not([data-page="home"]) #stars{display:none}
   <div class="glow" id="glow"></div>
   <div class="wrap">
     <span class="pill mono"><i></i>Incoming ACI @ Bain &amp; Company</span>
-    <img class="face" id="face" src="headshot.jpg" alt="Abhinav Potluri" width="132" height="132">
+    <img class="face" id="face" src="assets/headshot.jpg" alt="Abhinav Potluri" width="132" height="132">
     <h1>Abhinav Potluri</h1>
     <p class="sub">I run strategy and operations at a sports data startup and study finance at WashU Olin.</p>
 
     <div class="ask">
-      <form id="askform" autocomplete="off">
-        <label for="q" class="mono" style="position:absolute;left:-9999px">Ask a question</label>
-        <input id="q" type="text" placeholder="Ask me anything...">
-        <button class="go" type="submit" aria-label="Ask">&#8593;</button>
-      </form>
+      <span class="mono maplab">My path so far &middot; pick a city</span>
+      <div class="map" id="map">
+        <svg viewBox="0 0 680 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs><pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" style="stroke:#2A2A2D;stroke-width:1;stroke-dasharray:none;opacity:1"/></pattern></defs>
+          <rect class="grid" width="680" height="300" fill="url(#gr)"/>
+          <g id="route"></g>
+        </svg>
+      </div>
       <div class="chips" id="chips"></div>
       <div class="answer" id="answer" aria-live="polite">
-        <span class="mono q" id="aq">How did you get here?</span>
+        <span class="mono q" id="aq"></span>
+        <h3 id="ah"></h3>
         <p id="at"></p>
-        <a id="al" href="#journey">See the full journey &#8594;</a>
+        <a id="al" href="#about"></a>
       </div>
     </div>
 
@@ -374,10 +404,10 @@ html.js body:not([data-page="home"]) #stars{display:none}
       <h2>One page.</h2>
     </div>
     <div class="resume">
-      <a class="paper" href="Abhinav_Potluri_Resume.pdf"><img src="resume.png" alt="Resume of Abhinav Potluri" loading="lazy"></a>
+      <a class="paper" href="assets/Abhinav_Potluri_Resume.pdf"><img src="assets/resume.png" alt="Resume of Abhinav Potluri" loading="lazy"></a>
       <div style="display:grid;gap:16px">
         <p class="lede" style="margin:0">Finance and accounting at WashU Olin with a minor in Business of Social Impact. 3.83 GPA and Dean's List every semester.</p>
-        <p><a class="btn pri" href="Abhinav_Potluri_Resume.pdf" download>Download the PDF</a></p>
+        <p><a class="btn pri" href="assets/Abhinav_Potluri_Resume.pdf" download>Download the PDF</a></p>
         <p class="mono">Printable, one page, updated December 2026</p>
       </div>
     </div>
@@ -501,7 +531,7 @@ html.js body:not([data-page="home"]) #stars{display:none}
           <div><b>Its value</b><p>It gives a two-person team a repeatable way to find and approach donors. Every conversation ends with one ask and one date, so nothing sits open for months.</p></div>
           <div><b>What I learned</b><p>The audience decides the strategy. We started with financial advisors as the target and rebuilt the deck around families when the research pointed there. Changing direction late was the right call and it made the final plan simpler.</p></div>
         </div>
-        <p><a class="btn pri" href="YouthBridge_Strategy_Report.pdf">Open the strategy report (PDF)</a></p>
+        <p><a class="btn pri" href="assets/YouthBridge_Strategy_Report.pdf">Open the strategy report (PDF)</a></p>
       </div>
       <div class="card proj">
         <div>
@@ -515,7 +545,7 @@ html.js body:not([data-page="home"]) #stars{display:none}
           <div><b>Its value</b><p>Our research found AI tools without these checks can produce 10 to 20% unsupported claims. The design adds four measures the bank can track to know whether the checks are working, and it protects customer data by masking names and account numbers before the AI sees them.</p></div>
           <div><b>What I learned</b><p>I learned to lead a team through a technical topic none of us started as experts in. My job was getting us to one recommendation and making the budget and timeline real enough that someone could fund it.</p></div>
         </div>
-        <p><a class="btn pri" href="JPMorgan_Innovate_for_Impact_Team_WashU.pdf">Open the deck (PDF)</a></p>
+        <p><a class="btn pri" href="assets/JPMorgan_Innovate_for_Impact_Team_WashU.pdf">Open the deck (PDF)</a></p>
       </div>
       <div class="card proj">
         <div>
@@ -529,7 +559,7 @@ html.js body:not([data-page="home"]) #stars{display:none}
           <div><b>Its value</b><p>People who trade by hand lose money for human reasons like chasing prices and holding losers too long. Written rules cannot do that. In a two-week test on a $50,000 simulated account, it made between $99 and $185 after fees and its worst dip was about half a percent of the account.</p></div>
           <div><b>What I learned</b><p>A good result on a small test proves very little. Two weeks and about a dozen trades cannot separate skill from luck, and simply holding the contract over the same two weeks made far more. I learned to write down what a result does not show next to what it does. It needs months of data before I would trust it with real money.</p></div>
         </div>
-        <p><a class="btn pri" href="Trading_System_Explained.pdf">Open the plain-English write-up (PDF)</a></p>
+        <p><a class="btn pri" href="assets/Trading_System_Explained.pdf">Open the plain-English write-up (PDF)</a></p>
       </div>
     </div>
   </div>
@@ -758,12 +788,12 @@ html.js body:not([data-page="home"]) #stars{display:none}
     <div class="int">
       <div class="card">
         <div class="reel" id="reel-fb" tabindex="0" aria-label="Football photos">
-          <img class="contain" src="football-washu.jpg" alt="In a WashU football uniform, number 75" loading="lazy">
-          <img src="award-touchdown-club.jpg" alt="Holding the Houston Scholar-Athlete of the Year award at the Touchdown Club of Houston" loading="lazy">
-          <img src="football-2.jpg" alt="Blocking in a high school game, number 70" loading="lazy">
-          <img src="football-1.jpg" alt="High school game, number 70" loading="lazy">
-          <img src="football-3.jpg" alt="High school game in black and white, number 70" loading="lazy">
-          <img class="contain" src="football-signed.jpg" alt="Game photo signed by teammates" loading="lazy">
+          <img class="contain" src="assets/football-washu.jpg" alt="In a WashU football uniform, number 75" loading="lazy">
+          <img src="assets/award-touchdown-club.jpg" alt="Holding the Houston Scholar-Athlete of the Year award at the Touchdown Club of Houston" loading="lazy">
+          <img src="assets/football-2.jpg" alt="Blocking in a high school game, number 70" loading="lazy">
+          <img src="assets/football-1.jpg" alt="High school game, number 70" loading="lazy">
+          <img src="assets/football-3.jpg" alt="High school game in black and white, number 70" loading="lazy">
+          <img class="contain" src="assets/football-signed.jpg" alt="Game photo signed by teammates" loading="lazy">
         </div>
         <div class="in">
           <div class="rc"><button class="rb" type="button" data-reel="reel-fb" data-d="-1" aria-label="Previous photo">&#8592;</button><button class="rb" type="button" data-reel="reel-fb" data-d="1" aria-label="Next photo">&#8594;</button><span class="mono">Offensive line</span></div>
@@ -778,7 +808,7 @@ html.js body:not([data-page="home"]) #stars{display:none}
         </div>
       </div>
       <div class="card">
-        <div class="reel"><img src="dj-diwali.jpg" alt="DJing the Diwali After-Party at Red Flag in St. Louis" loading="lazy"></div>
+        <div class="reel"><img src="assets/dj-diwali.jpg" alt="DJing the Diwali After-Party at Red Flag in St. Louis" loading="lazy"></div>
         <div class="in">
           <div class="rc"><span class="mono" style="margin-left:0">Percussionist since sixth grade</span></div>
           <h3>DJing</h3>
@@ -849,7 +879,7 @@ html.js body:not([data-page="home"]) #stars{display:none}
       <p class="lede">Where I used AI on this portfolio, and the chat link.</p>
     </div>
     <div class="prose">
-      <p>I built this portfolio with AI, and this is where I used it.</p>
+            <p>I built this portfolio with AI, and this is where I used it.</p>
       <p><b>Brand.</b> I wrote an AI Task Canvas and gave it to Gemini with my resume. It returned brand adjectives, color palettes, font pairings, a headline and a page order. I kept the four adjectives. I rejected the palettes, the headline and the page order, and chose the black and white design myself after looking at portfolios I liked. Gemini also wrote the first SWOT phrases, which I revised.</p>
       <p><b>Code.</b> Claude wrote the HTML, CSS and JavaScript for this site from my direction. I chose the look, the interactive pieces, the section order and what went on each page.</p>
       <p><b>Writing.</b> I gave Claude my resume, my notes and my opinions, and it drafted the visual of what it should look like on this site. That includes the statement of interest, purpose essay, thought piece, core stories, project descriptions and the reflection about Cam. I reviewed the output and wrote it. The experiences, numbers, opinions and people are real and they are mine.</p>
@@ -871,47 +901,39 @@ html.js body:not([data-page="home"]) #stars{display:none}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function(id){ return document.getElementById(id); };
 
-  /* Ask me anything: scripted answers pulled from the content on this page */
-  var QA = [
-    {q:"How did you get here?", k:["how","here","journey","story","path","background","start","about","who"], a:"Football. I started at ten, and being a student-athlete got me into the Make A Play consulting fellowship. That led to client work at WashU, which I talked about at a networking event in New York. That conversation became my job at Akara Markets, and all of it together got me to Bain.", l:"#journey", t:"See the full journey"},
-    {q:"What do you do at Akara?", k:["akara","job","work","startup","do you do","scout","sports","data","experience"], a:"I run strategy and operations as the first hire outside the three founders. I built the scout network from zero to 1,442 scouts and wrote the market-entry plan the company is using to expand.", l:"#work", t:"See my work"},
-    {q:"Why consulting?", k:["why","consult","bain","career","interest","future","goal"], a:"I like walking into a business I know nothing about and leaving with an answer someone can use. I have done it for a bakery, an EdTech startup and a sports data company. I start at Bain in Austin in summer 2027.", l:"#consulting", t:"Read the full statement"},
-    {q:"What are you like on a team?", k:["team","lead","leader","conflict","story","stories","interview","strength","weak","swot"], a:"I organize the work and I make sure the recommendation rests on evidence. At Bridge Bread I led six people and built the scoring matrix the client used to choose a platform.", l:"#stories", t:"Step through my stories"},
-    {q:"How do you use AI at work?", k:["ai","claude","automat","funnel","recruit","onboard","tool"], a:"I rebuilt Akara's scout recruiting funnel with it. AI ranked the cities and drafted the postings and emails. I wrote the fit rules and cut the interview. Onboarding went from 14 days to under 24 hours.", l:"#ai-project", t:"See the AI project"},
-    {q:"What do you do for fun?", k:["fun","hobby","hobbies","dj","music","football","sport","interest","free","drum","play"], a:"I DJ. I have been a percussionist since sixth grade and I play gigs when I can. I also played football for ten years as an offensive lineman.", l:"#interests", t:"See interests"},
-    {q:"How do I reach you?", k:["reach","contact","email","linkedin","hire","talk","connect","resume","cv","phone"], a:"Email me at navpotluri@gmail.com, call or text (832) 584-0092, or find me on LinkedIn.", l:"#contact", t:"Go to contact"}
+  /* Path map: four cities in order, pick one to read what happened there */
+  var STOPS = [
+    {n:"Houston", c:"Houston, TX", co:"29.76° N, 95.37° W", w:"Age 10", h:"Football", x:132, y:234, lp:"b", a:"I was born here and started playing football at ten. I played offensive line the whole way through. It is where I learned to prepare, and it opened the first door in my career.", l:"#about", t:"See the full journey"},
+    {n:"St. Louis", c:"St. Louis, MO", co:"38.63° N, 90.20° W", w:"2024 to now", h:"WashU Olin", x:254, y:101, lp:"r", a:"I study finance at WashU Olin. Being a student-athlete got me into the Make A Play consulting fellowship, and two semesters of client work here were my first real taste of consulting.", l:"#work", t:"See my work"},
+    {n:"New York", c:"New York, NY", co:"40.71° N, 74.01° W", w:"Summer 2026", h:"Akara Markets", x:634, y:69, lp:"tl", a:"I talked about that client work at a networking event here. One conversation turned into a job. I run strategy and operations at Akara Markets and built the scout network from zero to 1,442 scouts.", l:"#ai-project", t:"See the AI project"},
+    {n:"Austin", c:"Austin, TX", co:"30.27° N, 97.74° W", w:"Summer 2027", h:"Bain & Company", x:77, y:226, lp:"t", a:"Incoming Associate Consultant Intern. The next step.", l:"#consulting", t:"Why consulting"}
   ];
-  var chips = $('chips'), aq = $('aq'), at = $('at'), al = $('al'), timer;
-  function show(item, question){
-    clearInterval(timer);
-    aq.textContent = question || item.q;
-    al.setAttribute('href', item.l); al.innerHTML = item.t + ' &#8594;';
-    if (reduce) { at.textContent = item.a; at.className=''; return; }
-    var i = 0; at.textContent = ''; at.className = 'caret';
-    timer = setInterval(function(){
-      i += 3; at.textContent = item.a.slice(0, i);
-      if (i >= item.a.length) { clearInterval(timer); at.className=''; }
-    }, 16);
+  var map = $('map'), route = $('route'), chips = $('chips'), NS = 'http://www.w3.org/2000/svg', segs = [], pins = [], cbs = [], auto;
+  function mk(cls, d){ var p = document.createElementNS(NS, 'path'); p.setAttribute('class', cls); p.setAttribute('d', d); p.setAttribute('pathLength', '1'); route.appendChild(p); return p; }
+  STOPS.forEach(function(s, i){
+    if (i) {
+      var a = STOPS[i - 1], dx = s.x - a.x, dy = s.y - a.y;
+      var d = 'M' + a.x + ' ' + a.y + ' Q' + ((a.x + s.x) / 2 + dy * .12) + ' ' + ((a.y + s.y) / 2 - dx * .12) + ' ' + s.x + ' ' + s.y;
+      mk('base', d).removeAttribute('pathLength'); segs.push(mk('seg', d));
+    }
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pin'; b.setAttribute('data-lp', s.lp);
+    b.style.left = (s.x / 680 * 100) + '%'; b.style.top = (s.y / 300 * 100) + '%';
+    b.setAttribute('aria-label', s.c + ', ' + s.h); b.innerHTML = '<i></i><span>' + s.n + '</span>';
+    b.addEventListener('click', function(){ clearInterval(auto); pick(i); }); map.appendChild(b); pins.push(b);
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = s.n;
+    c.addEventListener('click', function(){ clearInterval(auto); pick(i); }); chips.appendChild(c); cbs.push(c);
+  });
+  function pick(i){
+    var s = STOPS[i];
+    pins.forEach(function(p, j){ p.setAttribute('aria-pressed', j === i ? 'true' : 'false'); p.classList.toggle('done', j < i); });
+    cbs.forEach(function(c, j){ c.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    segs.forEach(function(g, j){ g.classList.toggle('on', j < i); });
+    $('aq').textContent = '0' + (i + 1) + ' · ' + s.c + ' · ' + s.w + ' · ' + s.co;
+    $('ah').textContent = s.h; $('at').textContent = s.a;
+    $('al').setAttribute('href', s.l); $('al').innerHTML = s.t + ' &#8594;';
   }
-  QA.forEach(function(item){
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = item.q;
-    b.addEventListener('click', function(){ show(item); });
-    chips.appendChild(b);
-  });
-  $('askform').addEventListener('submit', function(e){
-    e.preventDefault();
-    var v = $('q').value.trim(); if (!v) return;
-    var low = v.toLowerCase(), best = null, score = 0;
-    QA.forEach(function(item){
-      var s = 0; item.k.forEach(function(k){ if (low.indexOf(k) > -1) s += k.length; });
-      if (s > score) { score = s; best = item; }
-    });
-    if (best) show(best, v);
-    else show({a:"I can only answer from what is on this page. Try one of the questions above, or email me and I will answer it myself.", l:"#contact", t:"Go to contact"}, v);
-    $('q').value = '';
-  });
-  at.textContent = QA[0].a;
+  pick(0);
+  if (!reduce) { var step = 0; auto = setInterval(function(){ step++; pick(step); if (step >= STOPS.length - 1) clearInterval(auto); }, 1500); }
 
   /* Hero: cursor glow, drifting points, headshot settles as you scroll */
   var hero = document.querySelector('.hero'), glow = $('glow'), face = $('face');
