@@ -45,7 +45,7 @@ section{padding:96px 0;border-top:1px solid var(--line)}
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,10,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:52px}
 .nav .brand{font-family:var(--display);font-weight:600;color:var(--text);font-size:15px;white-space:nowrap}
-.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
 .nav ul::-webkit-scrollbar{display:none}
 .nav a.l{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .nav a.l:hover,.nav a.l.on{color:var(--text);text-decoration:none}
@@ -277,6 +277,7 @@ html.js body:not([data-page="home"]) #stars{display:none}
       <li><a class="l" href="#interests" data-nav="interests">Interests</a></li>
       <li><a class="l" href="#contact" data-nav="contact">Contact</a></li>
       <li><a class="l" href="#brand" data-nav="brand">Brand</a></li>
+      <li><a class="l" href="#ai-disclosure" data-nav="ai-disclosure">AI Disclosure</a></li>
     </ul>
   </div>
   <div class="bar" id="bar"></div>
@@ -313,8 +314,9 @@ html.js body:not([data-page="home"]) #stars{display:none}
       <a class="tile" href="#stories"><span class="mono">05 &middot; Stories</span><b>Four stories.</b><span>Leadership, initiative, data and teamwork.</span><i>&#8594;</i></a>
       <a class="tile t2" href="#writing"><span class="mono">06 &middot; Writing</span><b>What I think.</b><span>Why consulting, my purpose, a thought piece and a reflection.</span><i>&#8594;</i></a>
       <a class="tile" href="#interests"><span class="mono">07 &middot; Interests</span><b>Football and DJing.</b><span>Outside of work.</span><i>&#8594;</i></a>
-      <a class="tile" href="#contact"><span class="mono">08 &middot; Contact</span><b>Reach out.</b><span>Email, LinkedIn and the AI design statement.</span><i>&#8594;</i></a>
+      <a class="tile" href="#contact"><span class="mono">08 &middot; Contact</span><b>Reach out.</b><span>Email, phone and LinkedIn.</span><i>&#8594;</i></a>
       <a class="tile" href="#brand"><span class="mono">09 &middot; Brand</span><b>Style guide.</b><span>The colors, fonts and icons behind this site.</span><i>&#8594;</i></a>
+      <a class="tile" href="#ai-disclosure"><span class="mono">10 &middot; AI Disclosure</span><b>How I used AI.</b><span>My AI design statement and chat link.</span><i>&#8594;</i></a>
     </div>
   </div>
 </header>
@@ -800,16 +802,6 @@ html.js body:not([data-page="home"]) #stars{display:none}
       <div class="card"><span class="mono">Phone</span><b>(832) 584-0092</b><a href="tel:+18325840092">Call or text &#8594;</a></div>
       <div class="card"><span class="mono">Based in</span><b>Houston and St. Louis</b><span style="color:var(--muted);font-size:15px">Austin in summer 2027</span></div>
     </div>
-    <div class="stmt">
-      <h3 style="margin-bottom:12px">AI design statement</h3>
-      <p>I built this portfolio with AI, and this is where I used it.</p>
-      <p><b>Brand.</b> I wrote an AI Task Canvas and gave it to Gemini with my resume. It returned brand adjectives, color palettes, font pairings, a headline and a page order. I kept the four adjectives. I rejected the palettes, the headline and the page order, and chose the black and white design myself after looking at portfolios I liked. Gemini also wrote the first SWOT phrases, which I revised.</p>
-      <p><b>Code.</b> Claude wrote the HTML, CSS and JavaScript for this site from my direction. I chose the look, the interactive pieces, the section order and what went on each page.</p>
-      <p><b>Writing.</b> I gave Claude my resume, my notes and my opinions, and it drafted the copy on this site. That includes the statement of interest, purpose essay, thought piece, core stories, project descriptions and the reflection about Cam. I reviewed each draft and corrected what was wrong. I had the thought piece rewritten because the first version argued a point I do not hold. The experiences, numbers, opinions and people are real and they are mine.</p>
-      <p><b>Research.</b> Claude found the statistics and sources cited in the statement of interest and the thought piece. I checked each link.</p>
-      <p><b>Resume.</b> Claude reformatted my resume and updated it with my Bain offer and my current numbers at Akara.</p>
-      <p><b>AI chat link.</b> <a href="https://gemini.google.com/share/d/1tl7thAf0a80UfmWyC4WaPduBxIGHTv8m?usp=sharing">My Gemini brand strategy chat</a>. I have not linked my Claude chats because they contain confidential information about the startup I work for.</p>
-    </div>
   </div>
 </section>
 
@@ -845,6 +837,25 @@ html.js body:not([data-page="home"]) #stars{display:none}
         </div>
         <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Thin single-weight line icons. Rounded ends, no fills.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai-disclosure">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">AI Disclosure</span>
+      <h2>AI design statement.</h2>
+      <p class="lede">Where I used AI on this portfolio, and the chat link.</p>
+    </div>
+    <div class="prose">
+            <p>I built this portfolio with AI, and this is where I used it.</p>
+      <p><b>Brand.</b> I wrote an AI Task Canvas and gave it to Gemini with my resume. It returned brand adjectives, color palettes, font pairings, a headline and a page order. I kept the four adjectives. I rejected the palettes, the headline and the page order, and chose the black and white design myself after looking at portfolios I liked. Gemini also wrote the first SWOT phrases, which I revised.</p>
+      <p><b>Code.</b> Claude wrote the HTML, CSS and JavaScript for this site from my direction. I chose the look, the interactive pieces, the section order and what went on each page.</p>
+      <p><b>Writing.</b> I gave Claude my resume, my notes and my opinions, and it drafted the copy on this site. That includes the statement of interest, purpose essay, thought piece, core stories, project descriptions and the reflection about Cam. I reviewed each draft and corrected what was wrong. I had the thought piece rewritten because the first version argued a point I do not hold. The experiences, numbers, opinions and people are real and they are mine.</p>
+      <p><b>Research.</b> Claude found the statistics and sources cited in the statement of interest and the thought piece. I checked each link.</p>
+      <p><b>Resume.</b> Claude reformatted my resume and updated it with my Bain offer and my current numbers at Akara.</p>
+      <p><b>AI chat link.</b> <a href="https://gemini.google.com/share/d/1tl7thAf0a80UfmWyC4WaPduBxIGHTv8m?usp=sharing">My Gemini brand strategy chat</a>. I have not linked my Claude chats because they contain confidential information about the startup I work for.</p>
     </div>
   </div>
 </section>
@@ -944,9 +955,9 @@ html.js body:not([data-page="home"]) #stars{display:none}
   window.addEventListener('resize', onScroll);
 
   /* Pages: show one group of sections at a time, routed on the hash */
-  var PAGES = {home:[], about:['journey','swot'], resume:['resume'], work:['work','projects'], 'ai-project':['ai-project'], stories:['stories'], writing:['consulting','purpose','opinion','artifact'], brand:['brand'], interests:['interests'], contact:['contact']};
-  var ORDER = ['home','about','resume','work','ai-project','stories','writing','interests','contact','brand'];
-  var NAMES = {home:'Home', about:'About', resume:'Resume', work:'Work', 'ai-project':'AI Project', stories:'Stories', writing:'Writing', brand:'Brand', interests:'Interests', contact:'Contact'};
+  var PAGES = {home:[], about:['journey','swot'], resume:['resume'], work:['work','projects'], 'ai-project':['ai-project'], stories:['stories'], writing:['consulting','purpose','opinion','artifact'], brand:['brand'], interests:['interests'], contact:['contact'], 'ai-disclosure':['ai-disclosure']};
+  var ORDER = ['home','about','resume','work','ai-project','stories','writing','interests','contact','brand','ai-disclosure'];
+  var NAMES = {home:'Home', about:'About', resume:'Resume', work:'Work', 'ai-project':'AI Project', stories:'Stories', writing:'Writing', brand:'Brand', interests:'Interests', contact:'Contact', 'ai-disclosure':'AI Disclosure'};
   var WT = [['consulting','Why consulting'],['purpose','Purpose essay'],['opinion','Thought piece'],['artifact','Reflection']];
   var allSecs = [].slice.call(document.querySelectorAll('main > section'));
   var wtabs = $('wtabs'), wbar = wtabs.querySelector('.tabs'), pager = $('pager'), wcur = 'consulting';
