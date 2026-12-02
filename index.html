@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhinav Potluri Portfolio</title>
+<meta name="description" content="Abhinav Potluri. Strategy and operations at Akara Markets, finance at WashU Olin, incoming Associate Consultant Intern at Bain & Company.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: one dark column, 1080px max, big type, thin lines, one blue accent. Single theme by choice. */
+  --bg:#0A0A0A;
+  --surface:#161617;
+  --line:#2A2A2D;
+  --text:#F5F5F7;
+  --muted:#86868B;
+  --accent:#2997FF;
+  --display:"Inter Tight","Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,60px);font-weight:700}
+h3{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.lede{color:var(--muted);font-size:19px;max-width:62ch;margin-top:14px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.sec-head{margin-bottom:44px}
+.sec-head .mono{display:block;margin-bottom:14px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,10,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:52px}
+.nav .brand{font-family:var(--display);font-weight:600;color:var(--text);font-size:15px;white-space:nowrap}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.l{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.nav a.l:hover,.nav a.l.on{color:var(--text);text-decoration:none}
+.bar{position:absolute;left:0;bottom:-1px;height:1px;background:var(--accent);width:0}
+
+/* hero */
+.hero{border-top:0;padding:132px 0 72px;position:relative;text-align:center;overflow:hidden}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,20%),rgba(41,151,255,.16),transparent 62%)}
+canvas#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(22,22,23,.7)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+.face{width:132px;height:132px;border-radius:50%;object-fit:cover;margin:30px auto 26px;border:1px solid var(--line);will-change:transform}
+.hero h1{font-size:clamp(46px,9.4vw,112px);font-weight:700;letter-spacing:-.035em;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .sub{font-size:clamp(18px,2.3vw,23px);color:var(--muted);max-width:40ch;margin:20px auto 0;text-wrap:balance}
+@keyframes rise{from{transform:translateY(18px);letter-spacing:-.01em}to{transform:none}}
+
+/* ask */
+.ask{max-width:680px;margin:38px auto 0}
+.ask form{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 22px}
+.ask input{flex:1;min-width:0;background:transparent;border:0;color:var(--text);font:inherit;outline:0}
+.ask input::placeholder{color:var(--muted)}
+.ask form:focus-within{border-color:var(--accent)}
+.go{width:40px;height:40px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:18px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;color:var(--text)}
+.chip:hover{border-color:var(--muted)}
+.answer{margin-top:18px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-height:112px}
+.answer .q{display:block;margin-bottom:8px}
+.answer p{font-size:16px}
+.answer a{display:inline-block;margin-top:10px;font-size:14px}
+.caret::after{content:"";display:inline-block;width:7px;height:1em;background:var(--accent);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* journey */
+.tl{position:relative;display:grid;gap:0;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl .fill{position:absolute;left:7px;top:8px;width:1px;background:var(--accent);height:0}
+.stop{position:relative;padding:0 0 44px;color:var(--muted);transition:color .5s}
+.stop:last-child{padding-bottom:0}
+.stop::before{content:"";position:absolute;left:-32px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--muted);transition:all .5s}
+.stop.on{color:var(--text)}
+.stop.on::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px rgba(41,151,255,.16)}
+.stop h3{color:inherit;margin:6px 0 8px;font-size:clamp(24px,3.2vw,34px)}
+.stop p{max-width:58ch;color:inherit}
+.stop .mono{transition:color .5s}
+.stop.on .mono{color:var(--accent)}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px}
+details.card{padding:0}
+details.card summary{list-style:none;cursor:pointer;padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary .plus{grid-row:1/3;grid-column:2;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:transform .3s}
+details[open] summary .plus{transform:rotate(45deg);color:var(--text)}
+details.card .role{color:var(--muted);font-size:15px}
+details.card .body{padding:0 28px 26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+.stat b{display:block;font-family:var(--display);font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px;line-height:1.35;display:block}
+.body ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:6px}
+.wide{grid-column:1/-1}
+
+/* stories */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-size:14px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--text);color:#000;border-color:var(--text)}
+.story{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}
+.story .prompt{font-family:var(--display);font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.12;margin-bottom:22px}
+.steps{display:grid;gap:6px;align-content:start}
+.step{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:12px;color:var(--muted)}
+.step b{font-family:var(--mono);font-weight:500;font-size:12px;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none}
+.step[aria-current="true"]{background:#1f1f21;color:var(--text)}
+.step[aria-current="true"] b{background:var(--accent);border-color:var(--accent);color:#fff}
+.story .txt{font-size:19px;max-width:56ch;min-height:150px}
+.story .ctl{display:flex;gap:10px;margin-top:22px}
+.btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:10px 18px;font-size:14px;color:var(--text)}
+.btn:hover{border-color:var(--muted);text-decoration:none}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* prose */
+.prose{max-width:66ch;display:grid;gap:18px}
+.prose h3{margin-top:14px}
+.prose sup a{font-family:var(--mono);font-size:11px}
+.refs{margin-top:8px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:grid;gap:8px}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+.canvas{display:grid;gap:0}
+.canvas div{padding:14px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.canvas div:first-child{border-top:0;padding-top:0}
+.canvas b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.vs .card{padding:22px}
+.vs ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:6px}
+.fit{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:6px}
+.flowrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin-top:20px}
+.flowlab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flowlab b{display:block;font-family:var(--display);font-size:24px;letter-spacing:-.02em;text-transform:none;color:var(--text);margin-top:2px}
+.flow{display:flex;flex-wrap:wrap;gap:8px}
+.flow span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;position:relative}
+.flow span.a{border-color:var(--accent);color:var(--accent)}
+.flow span.r{background:#1f1f21}
+.flow span.h{color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;border:1px solid var(--line)}
+.key i.a{border-color:var(--accent);background:var(--accent)}
+.key i.r{background:#3a3a3d}
+.proj{display:grid;gap:26px}
+.pcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.pcols b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.pcols p{color:var(--muted);font-size:15.5px}
+.proj .role{color:var(--muted)}
+.todo{border:1px dashed var(--accent);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--accent);display:inline-block}
+
+/* swot */
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.quad{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;display:block;width:100%}
+.quad:hover{border-color:var(--muted)}
+.quad[aria-expanded="true"]{border-color:var(--accent)}
+.quad .k{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.quad .k .mono{color:var(--accent)}
+.quad ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-family:var(--display);font-size:clamp(19px,2.2vw,24px);font-weight:600;letter-spacing:-.01em}
+.quad .why{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.quad[aria-expanded="true"] .why{display:block}
+
+/* brand */
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.swatch{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);padding:0;text-align:left}
+.swatch i{display:block;height:84px;border-bottom:1px solid var(--line)}
+.swatch span{display:block;padding:10px 12px 0;font-size:13px}
+.swatch code{display:block;padding:2px 12px 12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.spec .big{font-size:44px;line-height:1;margin:12px 0 10px}
+.adj{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.adj span{font-family:var(--display);font-weight:600;font-size:20px;border:1px solid var(--line);border-radius:999px;padding:8px 18px}
+.icons{display:flex;gap:18px;margin-top:14px;color:var(--text)}
+.icons svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:var(--text);color:#000;border-radius:999px;padding:10px 18px;font-size:14px;transition:transform .3s;z-index:60}
+.toast.show{transform:translate(-50%,0)}
+
+/* resume */
+.resume{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.paper{border-radius:10px;border:1px solid var(--line);background:#fff;overflow:hidden}
+
+/* interests */
+.int{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.int .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
+.reel::-webkit-scrollbar{display:none}
+.reel img{flex:0 0 100%;min-width:0;height:400px;object-fit:cover;scroll-snap-align:start}
+.reel img.contain{object-fit:contain}
+.int .in{padding:24px 26px 26px;display:grid;gap:12px}
+.int p{color:var(--muted);font-size:15.5px}
+.aw{list-style:none;margin:0;padding:0;display:grid;gap:0;font-size:14.5px}
+.aw li{padding:10px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.aw span{color:var(--muted)}
+.rc{display:flex;gap:8px;align-items:center}
+.rc .mono{margin-left:auto}
+.rb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contact .card b{display:block;font-family:var(--display);font-size:20px;margin:8px 0 6px;word-break:break-word}
+.stmt{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px;max-width:74ch;display:grid;gap:10px}
+.stmt b,.stmt h3{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:13px}
+
+
+/* pages: one view at a time */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px;text-align:left}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;min-height:168px;padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);color:var(--text);overflow:hidden;transition:transform .25s,border-color .25s}
+.tile:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-3px)}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--tx,50%) var(--ty,0%),rgba(41,151,255,.14),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.tile:hover::before{opacity:1}
+.tile b{font-family:var(--display);font-size:24px;letter-spacing:-.02em;line-height:1.1;margin-top:auto}
+.tile span:not(.mono){color:var(--muted);font-size:14.5px}
+.tile i{position:absolute;top:20px;right:22px;font-style:normal;color:var(--muted);transition:transform .25s,color .25s}
+.tile:hover i{color:var(--accent);transform:translateX(4px)}
+html.js main>section{display:none}
+html.js main>section.show{display:block;animation:pagein .5s cubic-bezier(.2,.7,.2,1) both}
+html.js main>section.first{border-top:0;padding-top:112px}
+html.js .hero{display:none}
+html.js body[data-page="home"] .hero{display:block}
+html.js body:not([data-page="home"]) #stars{display:none}
+@keyframes pagein{from{transform:translateY(14px)}to{transform:none}}
+#wtabs{padding-top:92px}
+#wtabs .tabs{margin:0}
+#wtabs+section.first,html.js body[data-page="writing"] main>section.first{padding-top:36px}
+#pager{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:72px}
+#pager[hidden],#wtabs[hidden]{display:none}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:820px){
+  section{padding:72px 0}
+  .g2,.story,.split,.resume,.int,.vs,.spec,.contact,.flowrow,.pcols{grid-template-columns:minmax(0,1fr)}
+  .sw{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-auto-flow:column;grid-auto-columns:1fr}
+  .step span{display:none}
+  .step{justify-content:center}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .reel img{height:320px}
+}
+@media (max-width:520px){
+  .swot{grid-template-columns:minmax(0,1fr)}
+  .nav .brand{display:none}
+  .nav ul{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#home">Abhinav Potluri</a>
+    <ul>
+      <li><a class="l" href="#home" data-nav="home">Home</a></li>
+      <li><a class="l" href="#about" data-nav="about">About</a></li>
+      <li><a class="l" href="#resume" data-nav="resume">Resume</a></li>
+      <li><a class="l" href="#work" data-nav="work">Work</a></li>
+      <li><a class="l" href="#ai-project" data-nav="ai-project">AI Project</a></li>
+      <li><a class="l" href="#stories" data-nav="stories">Stories</a></li>
+      <li><a class="l" href="#writing" data-nav="writing">Writing</a></li>
+      <li><a class="l" href="#interests" data-nav="interests">Interests</a></li>
+      <li><a class="l" href="#contact" data-nav="contact">Contact</a></li>
+      <li><a class="l" href="#brand" data-nav="brand">Brand</a></li>
+    </ul>
+  </div>
+  <div class="bar" id="bar"></div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="glow" id="glow"></div>
+  <div class="wrap">
+    <span class="pill mono"><i></i>Incoming ACI @ Bain &amp; Company</span>
+    <img class="face" id="face" src="assets/headshot.jpg" alt="Abhinav Potluri" width="132" height="132">
+    <h1>Abhinav Potluri</h1>
+    <p class="sub">I run strategy and operations at a sports data startup and study finance at WashU Olin.</p>
+
+    <div class="ask">
+      <form id="askform" autocomplete="off">
+        <label for="q" class="mono" style="position:absolute;left:-9999px">Ask a question</label>
+        <input id="q" type="text" placeholder="Ask me anything...">
+        <button class="go" type="submit" aria-label="Ask">&#8593;</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div class="answer" id="answer" aria-live="polite">
+        <span class="mono q" id="aq">How did you get here?</span>
+        <p id="at"></p>
+        <a id="al" href="#journey">See the full journey &#8594;</a>
+      </div>
+    </div>
+
+    <div class="tiles" id="tiles">
+      <a class="tile t2" href="#about"><span class="mono">01 &middot; About</span><b>Football started all of it.</b><span>The path from age ten to Bain, plus my self-SWOT.</span><i>&#8594;</i></a>
+      <a class="tile" href="#resume"><span class="mono">02 &middot; Resume</span><b>One page.</b><span>View it or download the PDF.</span><i>&#8594;</i></a>
+      <a class="tile" href="#work"><span class="mono">03 &middot; Work</span><b>Experience and projects.</b><span>Akara, client work, a case competition and a trading system.</span><i>&#8594;</i></a>
+      <a class="tile t2" href="#ai-project"><span class="mono">04 &middot; AI Project</span><b>14 days to under 24 hours.</b><span>How I used AI to rebuild a recruiting funnel.</span><i>&#8594;</i></a>
+      <a class="tile" href="#stories"><span class="mono">05 &middot; Stories</span><b>Four stories.</b><span>Leadership, initiative, data and teamwork.</span><i>&#8594;</i></a>
+      <a class="tile t2" href="#writing"><span class="mono">06 &middot; Writing</span><b>What I think.</b><span>Why consulting, my purpose, a thought piece and a reflection.</span><i>&#8594;</i></a>
+      <a class="tile" href="#interests"><span class="mono">07 &middot; Interests</span><b>Football and DJing.</b><span>Outside of work.</span><i>&#8594;</i></a>
+      <a class="tile" href="#contact"><span class="mono">08 &middot; Contact</span><b>Reach out.</b><span>Email, LinkedIn and the AI design statement.</span><i>&#8594;</i></a>
+      <a class="tile" href="#brand"><span class="mono">09 &middot; Brand</span><b>Style guide.</b><span>The colors, fonts and icons behind this site.</span><i>&#8594;</i></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap" id="wtabs" hidden><div class="tabs" role="tablist"></div></div>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">About</span>
+      <h2>Football started all of it.</h2>
+      <p class="lede">Every step in my career so far came out of the one before it. Scroll and it lights up in order.</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="fill" id="fill"></div>
+      <div class="stop">
+        <span class="mono">Age 10 &middot; Houston, TX</span>
+        <h3>Football</h3>
+        <p>I started playing at ten and played offensive line the whole way through. It is where I learned to prepare, and it opened the first door in my career.</p>
+      </div>
+      <div class="stop">
+        <span class="mono">Freshman year &middot; 2024 to 2025</span>
+        <h3>Make A Play Foundation</h3>
+        <p>Being a student-athlete got me into MAP's consulting fellowship. I trained in structured problem solving and worked a team engagement. It showed me what consulting is.</p>
+      </div>
+      <div class="stop">
+        <span class="mono">Sophomore year &middot; 2025 to 2026</span>
+        <h3>WashU CEL: Winning Careers and Bridge Bread Bakery</h3>
+        <p>Two semesters of client work through WashU's Center for Experiential Learning. An EdTech startup in the fall and a non-profit bakery in the spring. My first real taste of consulting.</p>
+      </div>
+      <div class="stop">
+        <span class="mono">Summer 2026 &middot; New York, NY</span>
+        <h3>A networking event</h3>
+        <p>I went to New York and talked about that client work at a networking event. One of those conversations turned into a job.</p>
+      </div>
+      <div class="stop">
+        <span class="mono">June 2026 to present</span>
+        <h3>Akara Markets</h3>
+        <p>First hire outside the three founders at a venture-backed sports data startup. I run strategy and operations and built the scout network from zero.</p>
+      </div>
+      <div class="stop">
+        <span class="mono">Summer 2027 &middot; Austin, TX</span>
+        <h3>Bain &amp; Company</h3>
+        <p>Incoming Associate Consultant Intern. The next step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Resume</span>
+      <h2>One page.</h2>
+    </div>
+    <div class="resume">
+      <a class="paper" href="assets/Abhinav_Potluri_Resume.pdf"><img src="assets/resume.png" alt="Resume of Abhinav Potluri" loading="lazy"></a>
+      <div style="display:grid;gap:16px">
+        <p class="lede" style="margin:0">Finance and accounting at WashU Olin with a minor in Business of Social Impact. 3.83 GPA and Dean's List every semester.</p>
+        <p><a class="btn pri" href="assets/Abhinav_Potluri_Resume.pdf" download>Download the PDF</a></p>
+        <p class="mono">Printable, one page, updated December 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Experience</span>
+      <h2>Work.</h2>
+      <p class="lede">Open any card for the numbers.</p>
+    </div>
+    <div class="grid g2">
+      <details class="card wide" open>
+        <summary>
+          <h3>Akara Markets</h3>
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="role">Strategy &amp; Operations &middot; New York, NY &middot; June 2026 to present</span>
+        </summary>
+        <div class="body">
+          <div class="stats">
+            <div class="stat"><b>1,442</b><span>scouts in the network, built from zero since June 2026</span></div>
+            <div class="stat"><b>&lt;24 hrs</b><span>time to onboard a scout, down from 14 days</span></div>
+            <div class="stat"><b data-n="25" data-s="+">25+</b><span>metros ranked in the market-entry framework</span></div>
+          </div>
+          <ul>
+            <li>First and only non-founding hire. I own the scout network and platform operations under the three founders.</li>
+            <li>Built an AI-automated recruiting funnel across the 10 largest U.S. metros and ran 100+ screening interviews.</li>
+            <li>Ranked 25+ metros on event density, venue access and client demand. The founders adopted the three-phase rollout as the national expansion roadmap.</li>
+            <li>The coverage anchors 5+ data supply contracts with prediction markets and trading desks.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <h3>Bridge Bread Bakery</h3>
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="role">Pro Bono Consulting Analyst &middot; Jan to Apr 2026</span>
+        </summary>
+        <div class="body">
+          <div class="stats">
+            <div class="stat"><b>6</b><span>person team I led</span></div>
+            <div class="stat"><b>50%</b><span>software cost savings recommended</span></div>
+            <div class="stat"><b>15+</b><span>staff hours a week lost to manual work</span></div>
+          </div>
+          <ul>
+            <li>Non-profit social enterprise producing 85,000+ baked goods a year.</li>
+            <li>Scored 4 CRM platforms on 6 dimensions and recommended a $99 a month option.</li>
+            <li>Delivered an automation plan for receipting, donor segmentation and re-solicitation.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <h3>Winning Careers</h3>
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="role">Consulting Analyst, AI Strategy &amp; Marketing &middot; Aug to Dec 2025</span>
+        </summary>
+        <div class="body">
+          <div class="stats">
+            <div class="stat"><b>30+</b><span>EdTech platforms mapped</span></div>
+            <div class="stat"><b>15</b><span>prioritized product recommendations</span></div>
+            <div class="stat"><b>35%</b><span>cut in projected MVP scope</span></div>
+          </div>
+          <ul>
+            <li>Ran 10+ stakeholder interviews and 3 usability testing cycles.</li>
+            <li>Built a three-phase AI roadmap across resume parsing, interview simulation and feedback automation.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <h3>Make A Play Foundation</h3>
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="role">Strategy &amp; Consulting Fellow &middot; Sep 2024 to Mar 2025</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>Selected for MAP's fellowship for student-athletes entering strategy consulting.</li>
+            <li>Trained in MECE structuring, hypothesis-driven analysis and market sizing.</li>
+            <li>Served on a 5-member team on a $50M+ TMT engagement and owned about 20% of the deliverables.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          <h3>JPMorgan Chase Innovate for Impact</h3>
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="role">Team Lead, Case Competition &middot; Spring 2026</span>
+        </summary>
+        <div class="body">
+          <ul>
+            <li>1 of 13 teams selected from 200+ applicants to represent WashU.</li>
+            <li>Designed a three-layer trust architecture for enterprise AI with 4 reliability KPIs.</li>
+            <li>Structured a $246K budget across 3 vendor partnerships and a 12-month rollout.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Project Page</span>
+      <h2>Projects.</h2>
+      <p class="lede">Class and client work, with the documents behind it.</p>
+    </div>
+    <div class="grid" id="projgrid">
+      <div class="card proj">
+        <div>
+          <span class="mono">MGT 2010 client project &middot; Fall 2026 &middot; Team of five</span>
+          <h3 style="margin:10px 0 12px;font-size:clamp(24px,3vw,32px)">Keeping St. Louis Giving in St. Louis</h3>
+          <p class="role">A donor communication strategy for YouthBridge Community Foundation</p>
+        </div>
+        <div class="pcols">
+          <div><b>The project</b><p>YouthBridge wanted to grow the assets it manages without adding staff. New fundholders were arriving by word of mouth. Our team built a communication strategy for reaching high-capacity families in St. Louis. It starts with the people the foundation already knows, uses one warm introduction at a time, and moves each family through three phases: attention, information and close.</p></div>
+          <div><b>My part</b><p>I built the prospect tool that helps the foundation find families using public information, and I presented the opportunity and the three-phase plan to the client.</p></div>
+          <div><b>Its value</b><p>It gives a two-person team a repeatable way to find and approach donors. Every conversation ends with one ask and one date, so nothing sits open for months.</p></div>
+          <div><b>What I learned</b><p>The audience decides the strategy. We started with financial advisors as the target and rebuilt the deck around families when the research pointed there. Changing direction late was the right call and it made the final plan simpler.</p></div>
+        </div>
+        <p><a class="btn pri" href="assets/YouthBridge_Strategy_Report.pdf">Open the strategy report (PDF)</a></p>
+      </div>
+      <div class="card proj">
+        <div>
+          <span class="mono">JPMorgan Chase Innovate for Impact &middot; Spring 2026 &middot; Team lead</span>
+          <h3 style="margin:10px 0 12px;font-size:clamp(24px,3vw,32px)">Making a bank's AI tool trustworthy</h3>
+          <p class="role">A three-layer trust architecture for JPMorgan's internal AI assistant. 1 of 13 teams selected from 200+ applicants.</p>
+        </div>
+        <div class="pcols">
+          <div><b>The project</b><p>JPMorgan employees use an internal AI assistant. The case asked how to make its answers reliable enough for high-stakes work. AI answers go wrong for three reasons: missing evidence, stale or conflicting sources, and wording that goes past what the evidence says. We proposed three layers. The tool pulls from approved sources before it writes. It keeps checking that those sources are fresh. Then it checks every claim against the evidence before the user sees the answer.</p></div>
+          <div><b>My part</b><p>I led the team. I structured the budget, about $246K of a $250K allocation across three security and monitoring vendors, and the phased plan to roll it out across the bank.</p></div>
+          <div><b>Its value</b><p>Our research found AI tools without these checks can produce 10 to 20% unsupported claims. The design adds four measures the bank can track to know whether the checks are working, and it protects customer data by masking names and account numbers before the AI sees them.</p></div>
+          <div><b>What I learned</b><p>I learned to lead a team through a technical topic none of us started as experts in. My job was getting us to one recommendation and making the budget and timeline real enough that someone could fund it.</p></div>
+        </div>
+        <p><a class="btn pri" href="assets/JPMorgan_Innovate_for_Impact_Team_WashU.pdf">Open the deck (PDF)</a></p>
+      </div>
+      <div class="card proj">
+        <div>
+          <span class="mono">Personal project &middot; 2026 &middot; Pine Script on TradingView</span>
+          <h3 style="margin:10px 0 12px;font-size:clamp(24px,3vw,32px)">A trading system that follows written rules</h3>
+          <p class="role">An automated strategy for a small futures contract that tracks the Nasdaq-100. A prototype, tested on past data only.</p>
+        </div>
+        <div class="pcols">
+          <div><b>The project</b><p>I wrote a set of rules a computer follows to decide when to buy, when to sell and when to do nothing. It works like a careful driver pulling into traffic. One green light is not enough. It picks a direction from the first 15 minutes of the trading day, waits for one of three price patterns, and only acts when five separate checks agree. It sets its exit before it enters, takes at most four trades a day and stops for the day after a $400 loss.</p></div>
+          <div><b>My part</b><p>All of it. I designed the rules, wrote the code, tested it on past market data and revised it through four versions. A status panel I built into the chart is how I found three early bugs, including one where the testing software was quietly rejecting every order.</p></div>
+          <div><b>Its value</b><p>People who trade by hand lose money for human reasons like chasing prices and holding losers too long. Written rules cannot do that. In a two-week test on a $50,000 simulated account, it made between $99 and $185 after fees and its worst dip was about half a percent of the account.</p></div>
+          <div><b>What I learned</b><p>A good result on a small test proves very little. Two weeks and about a dozen trades cannot separate skill from luck, and simply holding the contract over the same two weeks made far more. I learned to write down what a result does not show next to what it does. It needs months of data before I would trust it with real money.</p></div>
+        </div>
+        <p><a class="btn pri" href="assets/Trading_System_Explained.pdf">Open the plain-English write-up (PDF)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai-project">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">AI Project</span>
+      <h2>Cutting scout onboarding from 14 days to under 24 hours.</h2>
+      <p class="lede">How I used AI to rebuild the recruiting funnel at Akara Markets, told as Situation, Complication, Question, Answer.</p>
+    </div>
+    <div class="split">
+      <div class="prose">
+        <h3>Situation</h3>
+        <p>Akara Markets needs scouts at games in cities across the country. I joined as the first hire outside the founders and I own the scout network. When I started, recruiting meant posting the role, emailing each applicant a booking link, and running a 15 minute intro call with every one of them before setup and training.</p>
+        <h3>Complication</h3>
+        <p>It took about 14 days to get one scout from application to their first game. Every step waited on a person. An applicant had to be noticed in a spreadsheet, emailed, booked into an open slot, called, approved and set up. The call was the longest wait and it depended on my calendar. The scouts we already had were also outside the markets we needed to cover next.</p>
+        <h3>Question</h3>
+        <p>How do we get dependable scouts in the right cities without me being the bottleneck?</p>
+        <h3>Answer</h3>
+        <p>I used AI for the writing and analysis, moved screening onto written rules inside a hiring platform, and kept the judgment calls for myself.</p>
+        <p><b>What I asked AI to do and why.</b> I used Claude for four jobs. I had it rank target cities by how many NBA, NFL, WNBA, MLB and FBS programs overlap in each metro, because I needed an order I could defend, and we narrowed to ten. I had it write postings with two title options for each metro, because job sites rank by location and ten metros across several platforms is a lot of repetitive writing. I had it filter our candidate tracker and draft a referral email to current scouts, because the people already doing the job know who else would be good at it. And I had it draft the emails applicants read at each step.</p>
+        <p><b>Where I overrode it.</b> The first postings came back written around basketball. I corrected that because the role covers every sport. I also first asked for outreach that would run without me. Automated mass posting breaks the terms of most platforms and gets accounts banned, so I used the drafts as templates and posted each one myself.</p>
+        <p><b>The decision AI did not make.</b> I had run a few hundred intro calls, and the call almost never changed the outcome. Everything I needed was already in the application. So I cut the interview, wrote down what makes someone a fit, and moved applications to TeamWork Online, which checks each applicant against those guidelines and moves the ones who fit straight to setup. Training became a 15 minute self-serve walkthrough.</p>
+        <h3>What changed because of AI</h3>
+        <p>AI took the drafting and the spreadsheet work off my plate, and that gave me the room to look at the process itself. Onboarding went from 14 days to under 24 hours for anyone who fits the guidelines. The network has grown from zero to 1,442 scouts, applicant-to-active conversion tripled, and cost per scout fell 60%. My time moved from processing applicants to talking with clients and scouts, which is the part that needs a person.</p>
+      </div>
+      <div style="display:grid;gap:16px">
+        <div class="card">
+          <span class="mono">My AI Task Canvas &middot; sourcing step</span>
+          <div class="canvas" style="margin-top:16px">
+            <div><b>Role</b>You are a recruiting marketer who writes postings for part-time gig work.</div>
+            <div><b>Task</b>Write job postings for a game-day scout role in 10 metros. For each metro give me two title options with the city name in them, one line naming the local teams, and a short and a long version of the body.</div>
+            <div><b>Purpose</b>We need dependable scouts in specific cities fast. The postings have to bring in people who will show up, in the metros where we have no one.</div>
+            <div><b>Audience</b>Sports fans 18 and older, including college students, who are free on some evenings and weekends.</div>
+            <div><b>Context</b>The role covers all sports. Pay is $50 to $100 per game with ticket, parking and transportation covered. No experience is required. Job sites rank by location, so every metro needs its own listing.</div>
+            <div><b>Constraints</b>Do not make it basketball specific. Do not promise hours. Nothing gets posted automatically. I post each one myself. Plain language.</div>
+            <div><b>Output</b>A table with one row per metro: title A, title B, local teams line, short body, long body.</div>
+          </div>
+        </div>
+        <div class="card">
+          <span class="mono">Fit guidelines I wrote</span>
+          <ul class="fit">
+            <li>18 or older and eligible to work in the U.S.</li>
+            <li>Based near a market we cover, with reliable transportation</li>
+            <li>Free on some evenings and weekends in season</li>
+            <li>Dependable. If you say you will cover a game, you cover it</li>
+            <li>Comfortable submitting reports on a phone on site</li>
+            <li>Interested in sports</li>
+          </ul>
+          <p style="color:var(--muted);font-size:14px;margin-top:12px">This is a dependability role, so there is no GPA or resume filter.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:28px">
+      <span class="mono">Final deliverable &middot; the funnel, before and after</span>
+      <div class="flowrow">
+        <span class="flowlab">Before<b>14 days</b></span>
+        <div class="flow"><span class="h">Same post, every city</span><span class="h">Tracked in a spreadsheet</span><span class="h">Intro email</span><span class="h">Booking link</span><span class="h">15 min call with me</span><span class="h">Approval</span><span class="h">Setup and training</span></div>
+      </div>
+      <div class="flowrow">
+        <span class="flowlab">After<b>Under 24 hrs</b></span>
+        <div class="flow"><span class="a">Cities ranked by team overlap</span><span class="a">Postings per metro</span><span class="r">Apply on TeamWork Online</span><span class="r">Checked against fit guidelines</span><span class="a">Acceptance email</span><span class="r">Self-serve walkthrough</span><span class="h">Scout claims a game</span></div>
+      </div>
+      <div class="key"><span><i class="a"></i>AI drafted or analyzed, I approved</span><span><i class="r"></i>Runs on rules I wrote</span><span><i class="h"></i>Done by a person</span><span style="margin-left:auto">The company this runs at: <a href="https://akaramarkets.com/">akaramarkets.com</a></span></div>
+    </div>
+
+    <div class="vs">
+      <div class="card"><span class="mono">AI contributed</span><ul><li>City ranking by team overlap</li><li>Posting drafts and title variants for 10 metros</li><li>Referral and applicant emails</li><li>Filtering the candidate tracker</li></ul></div>
+      <div class="card"><span class="mono">The platform does</span><ul><li>Takes applications</li><li>Applies my fit guidelines to every applicant</li><li>Moves the ones who fit to setup</li></ul></div>
+      <div class="card"><span class="mono">I did myself</span><ul><li>Decided to cut the interview</li><li>Wrote the fit guidelines</li><li>Corrected and approved everything applicants read</li><li>Posted by hand where automation would break platform rules</li><li>Handle client and scout communication</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="stories">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Core Story Set</span>
+      <h2>Four stories.</h2>
+      <p class="lede">The ones I tell in interviews, in STAR format. Pick a prompt and step through it.</p>
+    </div>
+    <div class="tabs" role="tablist" id="stabs"></div>
+    <div class="card story">
+      <div class="steps" id="ssteps"></div>
+      <div>
+        <p class="prompt" id="sprompt"></p>
+        <span class="mono" id="slabel"></span>
+        <p class="txt" id="stxt" style="margin-top:8px"></p>
+        <div class="ctl">
+          <button class="btn" id="sprev" type="button">Back</button>
+          <button class="btn pri" id="snext" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consulting">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Statement of Interest</span>
+      <h2>Why consulting.</h2>
+    </div>
+    <div class="prose">
+      <p>Consulting is the career I am working toward. I start as an Associate Consultant Intern at Bain &amp; Company in Austin in summer 2027.</p>
+      <p>A consultant's day is built around a client's problem. The work is collecting information about the problem, analyzing it, and recommending a solution the client can put in place.<sup><a href="#ref2">2</a></sup> Most people in the field work on contract for a client, travel to them often, and put in long hours against tight deadlines.<sup><a href="#ref1">1</a></sup> For a first-year that means building the analysis, turning it into slides, and pressure-testing the answer with the team before the client sees it.</p>
+      <p>What interests me is that the problem changes every few months. In two years I have worked on a bakery's donor system, an EdTech product roadmap and a sports data company's expansion plan. I like walking into a business I know nothing about and leaving with an answer someone can use. What keeps me motivated is watching a client act on it. At Akara Markets the founders adopted my market-entry framework as the national rollout plan.</p>
+      <p>My fit shows up in that record. I led a six-person team for Bridge Bread Bakery and recommended a CRM that cut their software cost in half. I mapped more than 30 EdTech platforms for Winning Careers and turned the findings into 15 product recommendations. I trained in structured problem solving through the Make A Play Foundation fellowship.</p>
+      <p>I have gaps. Most of my projects have lasted a semester or less, so I have not lived with a recommendation through a long implementation. I have also never worked inside a large company. I plan to close both at Bain this summer, and by staying with Akara long enough to see the rollout plan through.</p>
+      <p>The field matters beyond the firms in it. The Bureau of Labor Statistics projects employment of management analysts to grow 10 percent from 2025 to 2035, with about 94,100 openings a year.<sup><a href="#ref1">1</a></sup> That demand exists because organizations of every kind, including non-profits like Bridge Bread, need help using limited money and time well.</p>
+      <div class="refs">
+        <p id="ref1">1. U.S. Bureau of Labor Statistics. "Management Analysts." <i>Occupational Outlook Handbook</i>. <a href="https://www.bls.gov/ooh/business-and-financial/management-analysts.htm">bls.gov/ooh/business-and-financial/management-analysts.htm</a></p>
+        <p id="ref2">2. O*NET OnLine. "13-1111.00 Management Analysts." National Center for O*NET Development. <a href="https://www.onetonline.org/link/summary/13-1111.00">onetonline.org/link/summary/13-1111.00</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="purpose">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Purpose Essay</span>
+      <h2>Keep people doing the thinking.</h2>
+    </div>
+    <div class="prose">
+      <p>The problem I want to spend my career on is keeping people in charge of the thinking as AI gets better at doing it for them.</p>
+      <p>I use AI every day at work. When I had it draft job postings, it wrote every one around basketball when the job covered every sport. And it never suggested the change that mattered most, which was cutting the interview. That idea came from me sitting through a few hundred calls.</p>
+      <p>Consulting is where this problem will show up first. A client pays for an answer nobody else would have given them. If every analyst asks the same model the same question, every firm hands over the same deck. The work gets faster and the ideas start to look alike. People get creative by wrestling with a problem, and that stops when the model does the wrestling.</p>
+      <p>My business education helps in two ways. It teaches me the structured thinking I need to tell when an AI answer is wrong. And client projects like Bridge Bread taught me that the useful idea usually comes from listening to the people in the room. I want to be a consultant who uses AI for what it is good at and still does his own thinking.</p>
+    </div>
+  </div>
+</section>
+
+<section id="opinion">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Thought Piece</span>
+      <h2>Everyone is qualified. So how do companies choose?</h2>
+    </div>
+    <div class="prose">
+      <p>Most people who apply for a consulting job could do the job. That is the problem with how companies hire. When everyone is qualified enough, how do they decide?</p>
+      <p>The numbers show how crowded it is. In the UK, employers received an average of 140 applications for every graduate opening, and 188 in financial and professional services.<sup><a href="#t1">1</a></sup> That is more than triple the 38 per opening in 2002.<sup><a href="#t2">2</a></sup> No recruiter can read that many people. So they sort by what is fast to check: the school, the GPA and the names on the resume. Those filters measure where someone started as much as what they can do.</p>
+      <p>I think that misses a lot of talent. In one survey, 98% of HR leaders said their organization struggles to find talent, and 89% said they avoid hiring recent graduates.<sup><a href="#t3">3</a></sup> Both cannot be true unless the screen is throwing out good people. My friend Cam is one of them. He built a marketing business from cold emails with no degree, and no resume filter would have let him through.</p>
+      <p>Seventy percent of employers in NACE's latest survey say they use skills-based hiring, up from 65% a year earlier.<sup><a href="#t4">4</a></sup> I think firms should go further and ask every candidate to show a piece of real work.</p>
+      <p>That also answers the question for students. If we all join the same clubs and chase the same internships, we give companies no way to tell us apart. I do not think I am smarter than the people next to me. What I have is work that is mine: a scout network I built, clients I advised, a trading system I wrote. Students should spend less time collecting the same lines everyone else has and more time building one thing they can show.</p>
+      <div class="refs">
+        <p id="t1">1. Institute of Student Employers. "Record graduate job applications." October 17, 2024. <a href="https://ise.org.uk/knowledge/insights/410/record_graduate_job_applications">ise.org.uk</a></p>
+        <p id="t2">2. Mosheim, Tash. "Large employers hire more apprentices as graduate jobs cut back." <i>Times Higher Education</i>, October 15, 2025. <a href="https://www.timeshighereducation.com/news/large-employers-hire-more-apprentices-graduate-jobs-cut-back">timeshighereducation.com</a></p>
+        <p id="t3">3. Hult International Business School and Workplace Intelligence. Skills survey of HR leaders and recent graduates. <a href="https://hult.edu/blog/wi_skills_survey/">hult.edu</a></p>
+        <p id="t4">4. National Association of Colleges and Employers. "Skills-Based Hiring Grows, but College Students Don't Fully Understand It." 2026. <a href="https://naceweb.org/about-us/press/2026/skills-based-hiring-grows-but-college-students-dont-fully-understand-it">naceweb.org</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="artifact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Career Artifact &middot; Reflection</span>
+      <h2>What Cam taught me about complacency.</h2>
+    </div>
+    <div class="prose">
+      <p>The prompt for this piece asks about the adults who shaped how I think about work. The person who has changed me the most is my age. His name is Cam. We went to high school together in Houston and became close there.</p>
+      <p>Cam and I did not start from the same place. I grew up with resources he did not have. I had coaches, teachers and programs that pointed me toward the next step before I knew to look for it. Football got me into a consulting fellowship. WashU put me in front of real clients. A networking event in New York turned into a job. Every one of those steps took work. Every one of them was also a door somebody else had built. Cam did not have those doors.</p>
+      <p>After we graduated I left for WashU and Cam started community college. For a while he did not have much going on. Nobody was recruiting him. Nobody was telling him which program to apply for or who to talk to. He could have settled into that. A lot of people do, and nobody would have blamed him. Cam decided he was not going to get complacent.</p>
+      <p>He started two things at once. He started day trading, and he started cold emailing companies to ask if he could do their marketing. He had no degree, no portfolio and nobody vouching for him. He just kept sending emails.</p>
+      <p>The trading went badly at first. He was buying funded account evaluations through a firm called Apex, where you pay a fee for the chance to trade the firm's money if you pass their test. He paid for so many of them that he ended up about $2,500 in the hole with no profit to show for it. I trade futures too, so I know how fast those fees add up. For Cam that money meant a lot more than it would have for me.</p>
+      <p>That loss took something out of him. He lost hope and went stagnant for a while. This is the part of his story I think about the most. People usually tell stories like this as if the person never wavered. Cam wavered. He stopped. Then he looked at where stopping was getting him and realized he had been wrong to quit.</p>
+      <p>He went back to the emails. He sent more than he could count before anyone said yes. The first yes came from a small clothing brand in Houston called GetRight. The brand is not around anymore, but it was his first client. It proved that someone would pay him for his work. He kept building from there.</p>
+      <p>Today Cam has earned enough to buy his own Tesla. Nobody gave it to him and nobody paved the way. The car is just a car. What it stands for is that he set out to earn something with nothing behind him, and he did it.</p>
+      <p>Watching that changed how I carry myself. I have been given a lot. I have had support at every step, I go to a school with a name people recognize, and I have an offer from a firm I worked hard to get into. Somewhere along the way I started treating a comfortable position as a reason to ease up. Cam made me ask a question I did not like the answer to. He refused to be complacent with so little behind him. Why do I think it is okay for me to be complacent with so much?</p>
+      <p>I do not have a good answer to that, so I changed what I do. When something gets hard now, at work or in class, I think about how hard it must have been for him to send one more email after losing that money. Then I keep going. From where I am the only direction is to grow, and I have no excuse not to.</p>
+      <p>I see it in my job too. A lot of my work at Akara has been outreach to people who have never heard of us. Most of them never answer. I do it with a company name and three founders behind me. Cam did the same thing alone.</p>
+      <p>This has changed what I think a career identity is. I used to think about it mostly as skills and titles. Finance major. Strategy and operations. Incoming consultant. Cam does not have those labels and he has something I want more, which is the habit of starting again after losing. In consulting I will be surrounded by people whose resumes look like mine. The way I want to stand out is by working like someone who was handed nothing, while knowing I was handed a lot.</p>
+      <p>The adults who raised and coached me gave me discipline and opportunity, and I am grateful for both. Cam is the one who showed me what it looks like to have neither handed to you and still build something. He is not much older than me. He is still the person I measure my effort against.</p>
+      <div class="refs" style="color:var(--text)">
+        <span class="mono">What I learned from writing this</span>
+        <p style="color:var(--muted)">Writing about Cam made me separate two things I had been treating as one: how hard I work and how much I have been given. My resume makes it look like every step was earned. Putting his story next to mine showed me how many of my steps started with someone opening a door. That does not make the work less real, but it does take away my excuses.</p>
+        <p style="color:var(--muted)">I also learned that the people who shape your career identity do not have to be older or further along. I expected to write about a coach or a mentor. The honest answer was a friend from high school who lost $2,500, stopped, and then started again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="swot">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Self-SWOT</span>
+      <h2>Where I stand.</h2>
+      <p class="lede">Relative to consulting and strategy roles. Tap a quadrant for the reasoning.</p>
+    </div>
+    <div class="swot">
+      <button class="quad" type="button" aria-expanded="false">
+        <span class="k"><span class="mono">Strengths</span><span class="mono">+</span></span>
+        <ul><li>Startup strategy experience</li><li>Structured problem solving</li><li>Team leadership</li><li>AI workflow building</li></ul>
+        <span class="why">I have run strategy at a startup, led client teams, and built AI-automated processes that are in use at Akara.</span>
+      </button>
+      <button class="quad" type="button" aria-expanded="false">
+        <span class="k"><span class="mono">Weaknesses</span><span class="mono">+</span></span>
+        <ul><li>Short project tenures</li><li>No large-firm experience</li><li>Narrow industry depth</li></ul>
+        <span class="why">Most of my projects ran a semester or less, all at small organizations, and I have not gone deep in one industry yet.</span>
+      </button>
+      <button class="quad" type="button" aria-expanded="false">
+        <span class="k"><span class="mono">Opportunities</span><span class="mono">+</span></span>
+        <ul><li>AI strategy demand</li><li>Social impact work</li><li>Technical-business translation</li></ul>
+        <span class="why">Clients need people who understand both the business case and the tools. My minor and my pro bono work point toward impact-focused cases.</span>
+      </button>
+      <button class="quad" type="button" aria-expanded="false">
+        <span class="k"><span class="mono">Threats</span><span class="mono">+</span></span>
+        <ul><li>Saturated consulting pool</li><li>Generalist positioning</li><li>AI automating analysis</li></ul>
+        <span class="why">Many candidates look alike on paper, and the entry-level analysis I am good at is the work AI is getting better at.</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Outside of work</span>
+      <h2>Interests.</h2>
+    </div>
+    <div class="int">
+      <div class="card">
+        <div class="reel" id="reel-fb" tabindex="0" aria-label="Football photos">
+          <img class="contain" src="assets/football-washu.jpg" alt="In a WashU football uniform, number 75" loading="lazy">
+          <img src="assets/award-touchdown-club.jpg" alt="Holding the Houston Scholar-Athlete of the Year award at the Touchdown Club of Houston" loading="lazy">
+          <img src="assets/football-2.jpg" alt="Blocking in a high school game, number 70" loading="lazy">
+          <img src="assets/football-1.jpg" alt="High school game, number 70" loading="lazy">
+          <img src="assets/football-3.jpg" alt="High school game in black and white, number 70" loading="lazy">
+          <img class="contain" src="assets/football-signed.jpg" alt="Game photo signed by teammates" loading="lazy">
+        </div>
+        <div class="in">
+          <div class="rc"><button class="rb" type="button" data-reel="reel-fb" data-d="-1" aria-label="Previous photo">&#8592;</button><button class="rb" type="button" data-reel="reel-fb" data-d="1" aria-label="Next photo">&#8594;</button><span class="mono">Offensive line</span></div>
+          <h3>Football</h3>
+          <p>I played football from age ten and was an offensive lineman my whole career. In high school I was named Houston Scholar-Athlete of the Year by the Touchdown Club of Houston and was part of the NFF National Team of Distinction. I had more than 30 college offers, including MIT, UChicago, WashU, Rice, Dartmouth and Georgetown, and I played at WashU through my sophomore year.</p>
+          <ul class="aw">
+            <li><b>Houston Scholar-Athlete of the Year</b><span>Touchdown Club of Houston, 2024</span></li>
+            <li><b>NFF National Team of Distinction</b><span>1 of 80 scholar-athletes nationwide, 2024</span></li>
+            <li><b>Klein Cain High School</b><span>4.00 GPA, 12th in a class of 1,010, two-time Academic All-State, second team all-district, Bi-District Champions</span></li>
+          </ul>
+          <p><a href="https://www.hudl.com/profile/15119493">Watch film on Hudl &#8594;</a></p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="reel"><img src="assets/dj-diwali.jpg" alt="DJing the Diwali After-Party at Red Flag in St. Louis" loading="lazy"></div>
+        <div class="in">
+          <div class="rc"><span class="mono" style="margin-left:0">Percussionist since sixth grade</span></div>
+          <h3>DJing</h3>
+          <p>I have loved music my whole life. I have been a percussionist since sixth grade and played drum set, piano, marimba and timpani. I picked up DJing the summer after freshman year. It is a hobby first, but I enjoy it enough that I play gigs when I can.</p>
+          <p>Bookings: <a href="mailto:abhipot84@gmail.com">abhipot84@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Contact</span>
+      <h2>Reach out.</h2>
+    </div>
+    <div class="contact">
+      <div class="card"><span class="mono">Email</span><b>navpotluri@gmail.com</b><a href="mailto:navpotluri@gmail.com">Send an email &#8594;</a></div>
+      <div class="card"><span class="mono">LinkedIn</span><b>in/abhinavpotluri</b><a href="https://www.linkedin.com/in/abhinavpotluri">Open profile &#8594;</a></div>
+      <div class="card"><span class="mono">Phone</span><b>(832) 584-0092</b><a href="tel:+18325840092">Call or text &#8594;</a></div>
+      <div class="card"><span class="mono">Based in</span><b>Houston and St. Louis</b><span style="color:var(--muted);font-size:15px">Austin in summer 2027</span></div>
+    </div>
+    <div class="stmt">
+      <h3 style="margin-bottom:12px">AI design statement</h3>
+      <p>I built this portfolio with AI, and this is where I used it.</p>
+      <p><b>Brand.</b> I wrote an AI Task Canvas and gave it to Gemini with my resume. It returned brand adjectives, color palettes, font pairings, a headline and a page order. I kept the four adjectives. I rejected the palettes, the headline and the page order, and chose the black and white design myself after looking at portfolios I liked. Gemini also wrote the first SWOT phrases, which I revised.</p>
+      <p><b>Code.</b> Claude wrote the HTML, CSS and JavaScript for this site from my direction. I chose the look, the interactive pieces, the section order and what went on each page.</p>
+      <p><b>Writing.</b> I gave Claude my resume, my notes and my opinions, and it drafted the copy on this site. That includes the statement of interest, purpose essay, thought piece, core stories, project descriptions and the reflection about Cam. I reviewed each draft and corrected what was wrong. I had the thought piece rewritten because the first version argued a point I do not hold. The experiences, numbers, opinions and people are real and they are mine.</p>
+      <p><b>Research.</b> Claude found the statistics and sources cited in the statement of interest and the thought piece. I checked each link.</p>
+      <p><b>Resume.</b> Claude reformatted my resume and updated it with my Bain offer and my current numbers at Akara.</p>
+      <p><b>AI chat link.</b> <a href="https://gemini.google.com/share/d/1tl7thAf0a80UfmWyC4WaPduBxIGHTv8m?usp=sharing">My Gemini brand strategy chat</a>. I have not linked my Claude chats because they contain confidential information about the startup I work for.</p>
+    </div>
+  </div>
+</section>
+
+<section id="brand">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Brand Style Guide</span>
+      <h2>The system behind this site.</h2>
+      <p class="lede">Every page here uses these colors, fonts and icons. So does my LinkedIn cover. Click a color to copy it.</p>
+    </div>
+    <div class="sw" id="sw">
+      <button class="swatch" type="button" data-hex="#0A0A0A"><i style="background:#0A0A0A"></i><span>Background</span><code>#0A0A0A</code></button>
+      <button class="swatch" type="button" data-hex="#161617"><i style="background:#161617"></i><span>Surface</span><code>#161617</code></button>
+      <button class="swatch" type="button" data-hex="#2A2A2D"><i style="background:#2A2A2D"></i><span>Line</span><code>#2A2A2D</code></button>
+      <button class="swatch" type="button" data-hex="#86868B"><i style="background:#86868B"></i><span>Secondary text</span><code>#86868B</code></button>
+      <button class="swatch" type="button" data-hex="#F5F5F7"><i style="background:#F5F5F7"></i><span>Text</span><code>#F5F5F7</code></button>
+      <button class="swatch" type="button" data-hex="#2997FF"><i style="background:#2997FF"></i><span>Accent</span><code>#2997FF</code></button>
+    </div>
+    <div class="spec">
+      <div class="card"><span class="mono">Headings</span><p class="big" style="font-family:var(--display);font-weight:700;letter-spacing:-.03em">Inter Tight</p><p style="color:var(--muted);font-size:14.5px">Bold, tight tracking. Used large so one font family still has clear hierarchy.</p></div>
+      <div class="card"><span class="mono">Body</span><p class="big" style="font-family:var(--body);font-weight:400">Inter</p><p style="color:var(--muted);font-size:14.5px">Regular weight at 17px. Gray for supporting text.</p></div>
+      <div class="card"><span class="mono">Labels</span><p class="big" style="font-family:var(--mono);font-size:30px;margin-top:22px">JETBRAINS MONO</p><p style="color:var(--muted);font-size:14.5px">Small uppercase labels for dates and section names.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><span class="mono">Brand adjectives</span><div class="adj"><span>Analytical</span><span>Operational</span><span>Composed</span><span>Direct</span></div></div>
+      <div class="card"><span class="mono">Icons</span>
+        <div class="icons" aria-label="Icon set">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 8l9 6 9-6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.700l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.700l1-1"/></svg>
+        </div>
+        <p style="color:var(--muted);font-size:14.5px;margin-top:12px">Thin single-weight line icons. Rounded ends, no fills.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="pager" hidden><a class="btn" id="pprev" href="#home"></a><a class="btn pri" id="pnext" href="#home"></a></div>
+</main>
+
+<footer><div class="wrap">Abhinav Potluri &middot; 2026</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* Ask me anything: scripted answers pulled from the content on this page */
+  var QA = [
+    {q:"How did you get here?", k:["how","here","journey","story","path","background","start","about","who"], a:"Football. I started at ten, and being a student-athlete got me into the Make A Play consulting fellowship. That led to client work at WashU, which I talked about at a networking event in New York. That conversation became my job at Akara Markets, and all of it together got me to Bain.", l:"#journey", t:"See the full journey"},
+    {q:"What do you do at Akara?", k:["akara","job","work","startup","do you do","scout","sports","data","experience"], a:"I run strategy and operations as the first hire outside the three founders. I built the scout network from zero to 1,442 scouts and wrote the market-entry plan the company is using to expand.", l:"#work", t:"See my work"},
+    {q:"Why consulting?", k:["why","consult","bain","career","interest","future","goal"], a:"I like walking into a business I know nothing about and leaving with an answer someone can use. I have done it for a bakery, an EdTech startup and a sports data company. I start at Bain in Austin in summer 2027.", l:"#consulting", t:"Read the full statement"},
+    {q:"What are you like on a team?", k:["team","lead","leader","conflict","story","stories","interview","strength","weak","swot"], a:"I organize the work and I make sure the recommendation rests on evidence. At Bridge Bread I led six people and built the scoring matrix the client used to choose a platform.", l:"#stories", t:"Step through my stories"},
+    {q:"How do you use AI at work?", k:["ai","claude","automat","funnel","recruit","onboard","tool"], a:"I rebuilt Akara's scout recruiting funnel with it. AI ranked the cities and drafted the postings and emails. I wrote the fit rules and cut the interview. Onboarding went from 14 days to under 24 hours.", l:"#ai-project", t:"See the AI project"},
+    {q:"What do you do for fun?", k:["fun","hobby","hobbies","dj","music","football","sport","interest","free","drum","play"], a:"I DJ. I have been a percussionist since sixth grade and I play gigs when I can. I also played football for ten years as an offensive lineman.", l:"#interests", t:"See interests"},
+    {q:"How do I reach you?", k:["reach","contact","email","linkedin","hire","talk","connect","resume","cv","phone"], a:"Email me at navpotluri@gmail.com, call or text (832) 584-0092, or find me on LinkedIn.", l:"#contact", t:"Go to contact"}
+  ];
+  var chips = $('chips'), aq = $('aq'), at = $('at'), al = $('al'), timer;
+  function show(item, question){
+    clearInterval(timer);
+    aq.textContent = question || item.q;
+    al.setAttribute('href', item.l); al.innerHTML = item.t + ' &#8594;';
+    if (reduce) { at.textContent = item.a; at.className=''; return; }
+    var i = 0; at.textContent = ''; at.className = 'caret';
+    timer = setInterval(function(){
+      i += 3; at.textContent = item.a.slice(0, i);
+      if (i >= item.a.length) { clearInterval(timer); at.className=''; }
+    }, 16);
+  }
+  QA.forEach(function(item){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = item.q;
+    b.addEventListener('click', function(){ show(item); });
+    chips.appendChild(b);
+  });
+  $('askform').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = $('q').value.trim(); if (!v) return;
+    var low = v.toLowerCase(), best = null, score = 0;
+    QA.forEach(function(item){
+      var s = 0; item.k.forEach(function(k){ if (low.indexOf(k) > -1) s += k.length; });
+      if (s > score) { score = s; best = item; }
+    });
+    if (best) show(best, v);
+    else show({a:"I can only answer from what is on this page. Try one of the questions above, or email me and I will answer it myself.", l:"#contact", t:"Go to contact"}, v);
+    $('q').value = '';
+  });
+  at.textContent = QA[0].a;
+
+  /* Hero: cursor glow, drifting points, headshot settles as you scroll */
+  var hero = document.querySelector('.hero'), glow = $('glow'), face = $('face');
+  hero.addEventListener('pointermove', function(e){
+    var r = hero.getBoundingClientRect();
+    glow.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    glow.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+  var cv = $('stars'), cx = cv.getContext('2d'), pts = [], W, H, raf;
+  function size(){
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.offsetWidth; H = hero.offsetHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d,0,0,d,0,0);
+    pts = []; var n = Math.round(W * H / 9000);
+    for (var i = 0; i < n; i++) pts.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.1+.2, v:Math.random()*.12+.02, o:Math.random()*.6+.15});
+  }
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    for (var i = 0; i < pts.length; i++){
+      var p = pts[i]; if (!reduce) { p.y -= p.v; if (p.y < -2) { p.y = H + 2; p.x = Math.random()*W; } }
+      cx.globalAlpha = p.o; cx.fillStyle = '#F5F5F7'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+    }
+    if (!reduce) raf = requestAnimationFrame(draw);
+  }
+  size(); draw();
+  window.addEventListener('hashchange', function(){ setTimeout(function(){ cancelAnimationFrame(raf); size(); draw(); }, 30); });
+  window.addEventListener('resize', function(){ cancelAnimationFrame(raf); size(); draw(); });
+
+  /* Scroll: progress bar, timeline fill, active nav link */
+  var bar = $('bar'), tl = $('tl'), fill = $('fill'), stops = [].slice.call(document.querySelectorAll('.stop'));
+  var links = [].slice.call(document.querySelectorAll('.nav a.l'));
+  function onScroll(){
+    var y = window.scrollY, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+    bar.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+    if (!reduce) face.style.transform = 'scale(' + Math.max(.82, 1 - y / 1400) + ') translateY(' + Math.min(y * .08, 24) + 'px)';
+    var r = tl.getBoundingClientRect(), mark = vh * .62;
+    var h = Math.max(0, Math.min(r.height - 16, mark - r.top - 8));
+    fill.style.height = h + 'px';
+    stops.forEach(function(s){ s.classList.toggle('on', s.getBoundingClientRect().top < mark); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+
+  /* Pages: show one group of sections at a time, routed on the hash */
+  var PAGES = {home:[], about:['journey','swot'], resume:['resume'], work:['work','projects'], 'ai-project':['ai-project'], stories:['stories'], writing:['consulting','purpose','opinion','artifact'], brand:['brand'], interests:['interests'], contact:['contact']};
+  var ORDER = ['home','about','resume','work','ai-project','stories','writing','interests','contact','brand'];
+  var NAMES = {home:'Home', about:'About', resume:'Resume', work:'Work', 'ai-project':'AI Project', stories:'Stories', writing:'Writing', brand:'Brand', interests:'Interests', contact:'Contact'};
+  var WT = [['consulting','Why consulting'],['purpose','Purpose essay'],['opinion','Thought piece'],['artifact','Reflection']];
+  var allSecs = [].slice.call(document.querySelectorAll('main > section'));
+  var wtabs = $('wtabs'), wbar = wtabs.querySelector('.tabs'), pager = $('pager'), wcur = 'consulting';
+  WT.forEach(function(w){
+    var b = document.createElement('a'); b.className = 'tab'; b.href = '#' + w[0]; b.textContent = w[1]; b.setAttribute('data-w', w[0]); wbar.appendChild(b);
+  });
+  function pageOf(id){ for (var k in PAGES) if (PAGES[k].indexOf(id) > -1) return k; return null; }
+  function route(){
+    var h = (location.hash || '#home').slice(1), page = PAGES[h] ? h : null, target = null;
+    if (!page) {
+      var el = document.getElementById(h), sec = el && el.closest ? el.closest('main > section') : null;
+      if (sec) { page = pageOf(sec.id); target = el; if (page === 'writing') wcur = sec.id; }
+      else if (h === 'top') page = 'home';
+    }
+    if (!page) page = 'home';
+    var ids = page === 'writing' ? [wcur] : PAGES[page], first = true;
+    document.body.setAttribute('data-page', page);
+    allSecs.forEach(function(s){
+      var on = ids.indexOf(s.id) > -1;
+      s.classList.toggle('show', on); s.classList.toggle('first', on && first); if (on) first = false;
+    });
+    wtabs.hidden = page !== 'writing';
+    [].forEach.call(wbar.children, function(b){ b.setAttribute('aria-selected', b.getAttribute('data-w') === wcur ? 'true' : 'false'); });
+    links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('data-nav') === page); });
+    var i = ORDER.indexOf(page); pager.hidden = page === 'home';
+    if (page !== 'home') {
+      var pv = ORDER[i - 1], nx = ORDER[(i + 1) % ORDER.length];
+      $('pprev').href = '#' + pv; $('pprev').innerHTML = '&#8592; ' + NAMES[pv];
+      $('pnext').href = '#' + nx; $('pnext').innerHTML = (nx === 'home' ? 'Back to home' : 'Next: ' + NAMES[nx]) + ' &#8594;';
+    }
+    if (target && target.tagName !== 'SECTION') target.scrollIntoView({block:'center'}); else { window.scrollTo(0, 0); setTimeout(function(){ window.scrollTo(0, 0); }, 0); }
+    onScroll();
+  }
+  window.addEventListener('hashchange', route);
+  [].forEach.call(document.querySelectorAll('.tile'), function(t){
+    t.addEventListener('pointermove', function(e){ var r = t.getBoundingClientRect(); t.style.setProperty('--tx', (e.clientX - r.left) + 'px'); t.style.setProperty('--ty', (e.clientY - r.top) + 'px'); });
+  });
+  route();
+
+  /* Stories */
+  var STORIES = [
+    {tab:"Leadership", p:"Tell me about a time you showed leadership.", s:[
+      "Bridge Bread Bakery is a St. Louis non-profit that produces more than 85,000 baked goods a year. Its staff was losing over 15 hours a week reconciling donations by hand across more than 12 channels.",
+      "I led a six-person pro bono consulting team. Our job was to find a better way to manage donor data without raising costs.",
+      "I split the team between stakeholder interviews and platform research, and we ran more than eight interviews. I built a weighted matrix that scored four CRM platforms on six dimensions so the recommendation rested on evidence the client could check.",
+      "We recommended a $99 a month platform, about half what they were paying. We also delivered an automation plan projected to cut admin work by 50% and recover more than 20 lapsed donors a year."]},
+    {tab:"Initiative", p:"Tell me about a time you took initiative.", s:[
+      "I joined Akara Markets as the first hire outside the three founders. The company sells live event data, and that depends on having scouts at games. The scout network started at zero.",
+      "Nobody handed me a process for finding scouts. I had to build one that could work in many cities at once.",
+      "I built a recruiting funnel across the ten largest U.S. metros that automated sourcing, fit scoring and scheduling with AI tools. I ran more than 100 screening interviews myself and wrote the pay model, the training and the quality checks.",
+      "The network passed 120 active scouts in under four months and stands at 1,442 today. Onboarding time dropped from 14 days to under 24 hours, and cost per scout fell 60%."]},
+    {tab:"Data", p:"Tell me about a time you worked with data.", s:[
+      "Akara Markets needed to decide which cities to enter and in what order. Each new market costs money to staff, so the order mattered.",
+      "I took on building a ranking the company could plan around.",
+      "I scored more than 25 metros on three things: event density, venue access and client demand. Then I sequenced the top markets into a three-phase rollout timed to the football and basketball calendars, so we would have scouts in place when the most games were being played.",
+      "The founders adopted it as the company's national expansion roadmap. I brief them every week on coverage and pipeline against that plan."]},
+    {tab:"Teamwork", p:"Tell me about a time you worked on a team.", s:[
+      "My team was one of 13 selected from more than 200 applicants to represent WashU in JPMorgan Chase's Innovate for Impact case competition. The case was about making enterprise AI tools reliable.",
+      "As team lead I had to get us to one recommendation and a plan JPMorgan could fund.",
+      "We designed a three-layer trust architecture for checking AI output, with four reliability KPIs to measure it. I structured a $246K budget across three vendor partnerships and a six-phase rollout over twelve months.",
+      "Our design projected a 15 to 20% cut in output errors for more than 100,000 users, and we took it to the competition in Columbus."]}
+  ];
+  var LABELS = ["Situation","Task","Action","Result"], si = 0, st = 0;
+  var stabs = $('stabs'), ssteps = $('ssteps');
+  STORIES.forEach(function(s, i){
+    var b = document.createElement('button'); b.type='button'; b.className='tab'; b.setAttribute('role','tab'); b.textContent = s.tab;
+    b.addEventListener('click', function(){ si = i; st = 0; render(); }); stabs.appendChild(b);
+  });
+  LABELS.forEach(function(l, i){
+    var b = document.createElement('button'); b.type='button'; b.className='step';
+    b.innerHTML = '<b>' + l[0] + '</b><span>' + l + '</span>';
+    b.addEventListener('click', function(){ st = i; render(); }); ssteps.appendChild(b);
+  });
+  function render(){
+    [].forEach.call(stabs.children, function(b, i){ b.setAttribute('aria-selected', i === si ? 'true' : 'false'); });
+    [].forEach.call(ssteps.children, function(b, i){ b.setAttribute('aria-current', i === st ? 'true' : 'false'); });
+    $('sprompt').textContent = STORIES[si].p;
+    $('slabel').textContent = LABELS[st] + ' · ' + (st + 1) + ' of 4';
+    $('stxt').textContent = STORIES[si].s[st];
+    $('sprev').disabled = st === 0; $('sprev').style.opacity = st === 0 ? .4 : 1;
+    $('snext').textContent = st === 3 ? 'Next story' : 'Next';
+  }
+  $('sprev').addEventListener('click', function(){ if (st > 0) { st--; render(); } });
+  $('snext').addEventListener('click', function(){ if (st < 3) st++; else { si = (si + 1) % STORIES.length; st = 0; } render(); });
+  render();
+
+  /* SWOT */
+  [].forEach.call(document.querySelectorAll('.quad'), function(q){
+    q.addEventListener('click', function(){ q.setAttribute('aria-expanded', q.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+  });
+
+  /* Brand swatches: click to copy */
+  var toast = $('toast'), tt;
+  function say(m){ toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 1600); }
+  [].forEach.call(document.querySelectorAll('.swatch'), function(s){
+    s.addEventListener('click', function(){
+      var hex = s.getAttribute('data-hex');
+      try { navigator.clipboard.writeText(hex).then(function(){ say('Copied ' + hex); }, function(){ say(hex); }); } catch (e) { say(hex); }
+    });
+  });
+
+  /* Photo reel */
+  [].forEach.call(document.querySelectorAll('.rb'), function(b){
+    b.addEventListener('click', function(){
+      var r = $(b.getAttribute('data-reel'));
+      r.scrollBy({left: r.clientWidth * Number(b.getAttribute('data-d')), behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+  $('reel-fb').addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') this.scrollBy({left:this.clientWidth}); if (e.key === 'ArrowLeft') this.scrollBy({left:-this.clientWidth});
+  });
+})();
+</script>
+</body>
+</html>
